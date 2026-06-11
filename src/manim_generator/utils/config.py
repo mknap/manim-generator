@@ -130,6 +130,11 @@ class Config:
             type=str,
             help="Specific provider to use for OpenRouter requests (e.g., 'anthropic', 'openai')",
         )
+        parser.add_argument(
+            "--api-base",
+            type=str,
+            help="Base URL for a local or OpenAI-compatible LLM endpoint (for example, http://localhost:11434/v1)",
+        )
 
         # Reasoning tokens configuration
         parser.add_argument(
@@ -261,6 +266,7 @@ class Config:
             "vision_enabled": vision_enabled,
             "reasoning": reasoning_config if reasoning_config else None,
             "provider": args.provider,
+            "api_base": args.api_base,
             "success_threshold": args.success_threshold,
             "frame_extraction_mode": args.frame_extraction_mode,
             "frame_count": args.frame_count,
@@ -316,6 +322,7 @@ class Config:
         table.add_row("Scene Rendering Timeout", scene_timeout)
         table.add_row("Reasoning", reasoning_summary)
         table.add_row("Provider", args.provider or "Auto")
+        table.add_row("API Base", args.api_base or "Auto")
         table.add_row("Force Vision", self._format_bool(args.force_vision))
         table.add_row(
             "Vision (Main Model)",

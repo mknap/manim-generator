@@ -106,6 +106,7 @@ class ManimWorkflow:
             self.console,
             reasoning=self.config["reasoning"],
             provider=self.config["provider"],
+            api_base=self.config.get("api_base"),
             headless=self.headless,
         )
 
@@ -367,6 +368,7 @@ class ManimWorkflow:
             console=self.console,
             reasoning=self.config["reasoning"],
             provider=self.config["provider"],
+            api_base=self.config.get("api_base"),
             headless=self.headless,
         )
 
@@ -415,6 +417,7 @@ class ManimWorkflow:
             self.console,
             reasoning=self.config["reasoning"],
             provider=self.config["provider"],
+            api_base=self.config.get("api_base"),
             headless=self.headless,
         )
 

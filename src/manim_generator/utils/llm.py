@@ -28,6 +28,7 @@ class LiteLLMParams:
     temperature: float | None = None
     reasoning: dict | None = None
     provider: str | None = None
+    api_base: str | None = None
 
     def to_kwargs(self) -> dict[str, Any]:
         """Convert parameters to litellm.completion kwargs."""
@@ -49,6 +50,8 @@ class LiteLLMParams:
             # provider selection for openrouter has to be passed with extra body
             if self.model.startswith("openrouter/"):
                 args["extra_body"] = {"provider": provider_routing}
+        if self.api_base is not None:
+            args["api_base"] = self.api_base
         return args
 
     def _requires_openai_reasoning_effort(self) -> bool:
@@ -285,6 +288,7 @@ def get_completion_with_retry(
     max_retries: int = MAX_RETRIES,
     reasoning: dict | None = None,
     provider: str | None = None,
+    api_base: str | None = None,
 ) -> CompletionResult:
     """
     Makes a non-streaming LLM completion request with automatic retry on rate limit errors.
@@ -315,6 +319,7 @@ def get_completion_with_retry(
                 stream=False,
                 reasoning=reasoning,
                 provider=provider,
+                api_base=api_base,
             )
             completion_args = params.to_kwargs()
 
@@ -382,6 +387,7 @@ def get_streaming_completion_with_retry(
     max_retries: int = MAX_RETRIES,
     reasoning: dict | None = None,
     provider: str | None = None,
+    api_base: str | None = None,
 ) -> Generator[StreamChunk, None, None]:
     """
     Makes a streaming LLM completion request with automatic retry on rate limit errors.
@@ -414,6 +420,7 @@ def get_streaming_completion_with_retry(
                 stream=True,
                 reasoning=reasoning,
                 provider=provider,
+                api_base=api_base,
             )
             completion_args = params.to_kwargs()
             completion_args["stream_options"] = {"include_usage": True}

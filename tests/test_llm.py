@@ -33,6 +33,7 @@ class TestLiteLLMParams(unittest.TestCase):
             stream=stream,
             reasoning=None,
             provider=None,
+            api_base=None,
         )
 
         args = params.to_kwargs()
@@ -54,6 +55,7 @@ class TestLiteLLMParams(unittest.TestCase):
             stream=False,
             reasoning=reasoning,
             provider=None,
+            api_base=None,
         )
 
         args = params.to_kwargs()
@@ -72,6 +74,7 @@ class TestLiteLLMParams(unittest.TestCase):
             stream=False,
             reasoning=reasoning,
             provider=None,
+            api_base=None,
         )
 
         args = params.to_kwargs()
@@ -89,12 +92,29 @@ class TestLiteLLMParams(unittest.TestCase):
             stream=False,
             reasoning=None,
             provider="cerebras/fp16",
+            api_base=None,
         )
 
         args = params.to_kwargs()
 
         self.assertIn("extra_body", args)
         self.assertEqual(args["extra_body"], {"provider": {"order": ["cerebras/fp16"]}})
+
+    def test_with_api_base(self):
+        """Local endpoint configuration should be forwarded to LiteLLM."""
+        params = LiteLLMParams(
+            model="ollama/llama3.1",
+            messages=[],
+            temperature=0.5,
+            stream=False,
+            reasoning=None,
+            provider=None,
+            api_base="http://localhost:11434/v1",
+        )
+
+        args = params.to_kwargs()
+
+        self.assertEqual(args["api_base"], "http://localhost:11434/v1")
 
 
 class TestCheckAndRegisterModels(unittest.TestCase):
@@ -164,6 +184,7 @@ class TestGetCompletionWithRetry(unittest.TestCase):
             messages=[{"role": "user", "content": "Test"}],
             temperature=0.5,
             console=console,
+            api_base="http://localhost:11434/v1",
         )
 
         self.assertEqual(result.content, "Test response")
@@ -194,6 +215,7 @@ class TestGetCompletionWithRetry(unittest.TestCase):
             messages=[{"role": "user", "content": "Test"}],
             temperature=0.5,
             console=console,
+            api_base="http://localhost:11434/v1",
         )
 
         self.assertEqual(result.reasoning, "Test reasoning")
@@ -218,6 +240,7 @@ class TestGetCompletionWithRetry(unittest.TestCase):
             messages=[{"role": "user", "content": "Test"}],
             temperature=0.5,
             console=console,
+            api_base="http://localhost:11434/v1",
         )
 
         self.assertEqual(result.usage["cost"], 0.0042)
@@ -242,6 +265,7 @@ class TestGetStreamingCompletionWithRetry(unittest.TestCase):
             messages=[{"role": "user", "content": "Test"}],
             temperature=0.5,
             console=console,
+            api_base="http://localhost:11434/v1",
         )
 
         chunks = list(generator)

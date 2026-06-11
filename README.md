@@ -84,6 +84,12 @@ For example `openrouter/openai/gpt-5.1`
 
 If you configure or have an openai/anthropic API key already configured you can use their respective APIs directly: `openai/gpt-5.1` / `anthropic/claude-sonnet-4-5`
 
+To use a local Ollama-compatible endpoint, pass `--api-base` with your server URL and choose a local model name supported by LiteLLM. For example:
+
+```bash
+manim-generate --video-data "Explain the concept of neural networks" --manim-model "ollama/llama3.1" --review-model "ollama/llama3.1" --api-base "http://localhost:11434/v1"
+```
+
 ## Usage
 
 ### 1. Execute the script
@@ -128,6 +134,7 @@ The script supports the following command-line arguments:
 | `--temperature`  | Temperature for the LLM Model                                                            | 0.4                                    |
 | `--force-vision` | Adds images to the review process, regardless if LiteLLM reports vision is not supported | -                                      |
 | `--provider`     | Specific provider to use for OpenRouter requests (e.g., 'anthropic', 'openai')           | -                                      |
+| `--api-base`     | Base URL for a local or OpenAI-compatible LLM endpoint                                    | Auto                                   |
 
 #### Process Configuration
 
@@ -158,6 +165,12 @@ Providing `--output-dir` skips the automatic descriptor-based folder name and us
 
 ```bash
 uv run manim-generate --video-data "Explain the concept of neural networks with visual examples" --manim-model "openrouter/anthropic/claude-sonnet-4" --review-model "openrouter/anthropic/claude-sonnet-4" --review-cycles 3
+```
+
+Local endpoint example:
+
+```bash
+uv run manim-generate --video-data "Explain the concept of neural networks with visual examples" --manim-model "ollama/llama3.1" --review-model "ollama/llama3.1" --api-base "http://localhost:11434/v1"
 ```
 
 Or with the command directly (if virtual environment is activated):

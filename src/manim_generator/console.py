@@ -126,6 +126,7 @@ def get_response_with_status(
     console: Console,
     reasoning: dict | None = None,
     provider: str | None = None,
+    api_base: str | None = None,
     headless: bool = False,
 ) -> tuple[str, dict[str, object], str | None]:
     """Gets a response from the model, handling streaming if enabled.
@@ -143,6 +144,7 @@ def get_response_with_status(
             console=console,
             reasoning=reasoning,
             provider=provider,
+            api_base=api_base,
         )
         usage_info: dict[str, object] = {}
         full_response = ""
@@ -175,6 +177,7 @@ def get_response_with_status(
             console=console,
             reasoning=reasoning,
             provider=provider,
+            api_base=api_base,
         )
         response_text = result.content
         usage_info = result.usage
@@ -198,6 +201,7 @@ def get_response_with_status(
                 console=console,
                 reasoning=reasoning,
                 provider=provider,
+                api_base=api_base,
             )
             response_text = result.content
             usage_info = result.usage
